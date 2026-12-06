@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MooseCart | Grocery price matching for Milton, ON</title>
+    <meta
+      name="description"
+      content="MooseCart finds flyer deals your Milton grocery store will price-match. Speak a list, snap the fridge, or scan a barcode, then show flyer proof at the till."
+    />
+    <link rel="canonical" href="https://moosecart.app/" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#0a7d33" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MooseCart" />
+    <meta property="og:url" content="https://moosecart.app/" />
+    <meta property="og:title" content="MooseCart | Grocery price matching for Milton, ON" />
+    <meta
+      property="og:description"
+      content="Speak a list, photograph the fridge, or scan a barcode. MooseCart matches current flyer prices and hands you proof for the cashier."
+    />
+    <meta property="og:image" content="https://moosecart.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_CA" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MooseCart | Grocery price matching for Milton, ON" />
+    <meta
+      name="twitter:description"
+      content="Speak a list, photograph the fridge, or scan a barcode. MooseCart matches current flyer prices and hands you proof for the cashier."
+    />
+    <meta name="twitter:image" content="https://moosecart.app/og.png" />
+
+    <link rel="preload" href="/fonts/SpaceGrotesk-700.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/SpaceGrotesk-400.ttf" as="font" type="font/ttf" crossorigin />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "MooseCart",
+        "url": "https://moosecart.app/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web, Android, iOS",
+        "browserRequirements": "Requires JavaScript",
+        "description": "MooseCart helps shoppers in Milton, Ontario find grocery flyer deals that their store will price-match. Build a list by voice, fridge photo, typed text, or barcode, then show flyer proof at the till.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CAD"
+        },
+        "areaServed": {
+          "@type": "City",
+          "name": "Milton",
+          "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Ontario"
+          }
+        }
+      }
+    </script>
+
+    <style>
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("/fonts/SpaceGrotesk-400.ttf") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("/fonts/SpaceGrotesk-500.ttf") format("truetype");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Space Grotesk";
+        src: url("/fonts/SpaceGrotesk-700.ttf") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --green: #0a7d33;
+        --green-deep: #065a24;
+        --ink: #122018;
+        --muted: #4b6354;
+        --paper: #f3f8f4;
+        --cream: #ffffff;
+        --line: #c9dbcf;
+        --shadow: 0 24px 48px rgba(10, 70, 30, 0.18);
+        --radius: 18px;
+        --max: 1080px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", Georgia, serif;
+        color: var(--ink);
+        background:
+          radial-gradient(1200px 600px at 85% -10%, rgba(10, 125, 51, 0.18), transparent 60%),
+          radial-gradient(900px 500px at -10% 20%, rgba(10, 125, 51, 0.12), transparent 55%),
+          linear-gradient(180deg, #e8f4eb 0%, var(--paper) 38%, #ffffff 100%);
+        line-height: 1.55;
+        min-height: 100%;
+      }
+
+      a {
+        color: var(--green-deep);
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .wrap {
+        width: min(100% - 2rem, var(--max));
+        margin-inline: auto;
+      }
+
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.1rem 0 0.4rem;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.7rem;
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .brand img {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #fff;
+      }
+
+      .brand-name {
+        font-weight: 700;
+        font-size: 1.35rem;
+        letter-spacing: -0.02em;
+      }
+
+      .header-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.65rem 1.1rem;
+        border-radius: 999px;
+        background: var(--green);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: transform 160ms ease, background 160ms ease;
+      }
+
+      .header-cta:hover,
+      .header-cta:focus-visible {
+        background: var(--green-deep);
+        transform: translateY(-1px);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2.5rem;
+        align-items: end;
+        padding: 1.5rem 0 3.5rem;
+        min-height: calc(100svh - 5rem);
+      }
+
+      .hero-copy {
+        padding-bottom: 1.5rem;
+      }
+
+      .brand-hero {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        margin: 0 0 1.25rem;
+      }
+
+      .brand-hero img {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 10px 28px rgba(10, 70, 30, 0.16);
+        animation: floaty 5.5s ease-in-out infinite;
+      }
+
+      .brand-hero span {
+        font-size: clamp(2.4rem, 6vw, 3.6rem);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+
+      h1 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.7rem, 3.4vw, 2.45rem);
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+        max-width: 14ch;
+        font-weight: 700;
+      }
+
+      .lede {
+        margin: 0 0 1.6rem;
+        font-size: 1.12rem;
+        color: var(--muted);
+        max-width: 34ch;
+      }
+
+      .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        align-items: center;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 52px;
+        padding: 0.85rem 1.35rem;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 1.02rem;
+        transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+      }
+
+      .btn-primary {
+        background: var(--green);
+        color: #fff;
+      }
+
+      .btn-primary:hover,
+      .btn-primary:focus-visible {
+        background: var(--green-deep);
+        transform: translateY(-2px);
+      }
+
+      .btn-secondary {
+        background: transparent;
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+      }
+
+      .btn-secondary:hover,
+      .btn-secondary:focus-visible {
+        border-color: var(--green);
+        color: var(--green-deep);
+      }
+
+      .hero-visual {
+        position: relative;
+        justify-self: end;
+        width: min(100%, 360px);
+        animation: rise 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+
+      .phone {
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(10, 70, 30, 0.12);
+        background: #fff;
+      }
+
+      .phone img {
+        width: 100%;
+      }
+
+      .blob {
+        position: absolute;
+        inset: auto -12% -8% auto;
+        width: 70%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(10, 125, 51, 0.28), transparent 70%);
+        z-index: -1;
+        filter: blur(4px);
+        animation: pulse 7s ease-in-out infinite;
+      }
+
+      section {
+        padding: 3.5rem 0;
+      }
+
+      section + section {
+        border-top: 1px solid rgba(10, 70, 30, 0.08);
+      }
+
+      h2 {
+        margin: 0 0 0.85rem;
+        font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        max-width: 22ch;
+      }
+
+      .section-intro {
+        margin: 0 0 1.5rem;
+        color: var(--muted);
+        max-width: 58ch;
+        font-size: 1.05rem;
+      }
+
+      .prose p {
+        margin: 0 0 1rem;
+        max-width: 68ch;
+        font-size: 1.05rem;
+      }
+
+      .ways {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.25rem 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .way h3 {
+        margin: 0 0 0.35rem;
+        font-size: 1.08rem;
+        letter-spacing: -0.02em;
+      }
+
+      .way p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.98rem;
+        max-width: 36ch;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      .split-visual {
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(10, 70, 30, 0.1);
+        animation: rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+
+      .stores {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin: 1.1rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .stores li {
+        padding: 0.45rem 0.8rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .final-cta {
+        text-align: center;
+        padding: 4rem 0 4.5rem;
+      }
+
+      .final-cta h2 {
+        margin-inline: auto;
+        max-width: 18ch;
+      }
+
+      .final-cta .section-intro {
+        margin-inline: auto;
+      }
+
+      .final-cta .cta-row {
+        justify-content: center;
+      }
+
+      footer {
+        padding: 1.5rem 0 2.5rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+        border-top: 1px solid rgba(10, 70, 30, 0.08);
+      }
+
+      footer .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        justify-content: space-between;
+      }
+
+      @keyframes floaty {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-8px);
+        }
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(22px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.85;
+        }
+        50% {
+          transform: scale(1.08);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 860px) {
+        .hero {
+          grid-template-columns: 1fr;
+          min-height: auto;
+          gap: 2rem;
+          padding-bottom: 2.5rem;
+        }
+
+        .hero-visual {
+          justify-self: center;
+          order: -1;
+          width: min(100%, 300px);
+        }
+
+        h1 {
+          max-width: none;
+        }
+
+        .lede {
+          max-width: 42ch;
+        }
+
+        .split {
+          grid-template-columns: 1fr;
+        }
+
+        .ways {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="wrap site-header">
+      <a class="brand" href="/">
+        <img src="/moose-mark.png" width="48" height="48" alt="" />
+        <span class="brand-name">MooseCart</span>
+      </a>
+      <a class="header-cta" href="/app/">Open the app</a>
+    </header>
+
+    <main>
+      <section class="wrap hero" aria-label="Introduction">
+        <div class="hero-copy">
+          <div class="brand-hero">
+            <img src="/moose-mark.png" width="72" height="72" alt="MooseCart moose with a shopping cart" />
+            <span>MooseCart</span>
+          </div>
+          <h1>Grocery price matching for Milton, Ontario</h1>
+          <p class="lede">
+            Tell MooseCart what you need. It hunts current flyers, keeps only what your store will price-match, and gives you proof to show at the till.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/app/">Open MooseCart</a>
+            <a class="btn btn-secondary" href="#how-it-works">How it works</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="blob" aria-hidden="true"></div>
+          <figure class="phone">
+            <picture>
+              <source srcset="/hero-offers.webp" type="image/webp" />
+              <img
+                src="/hero-offers.jpg"
+                width="540"
+                height="1170"
+                alt="MooseCart showing a FreshCo Milton price-match plan for red seedless grapes with flyer evidence ready to save for the cashier"
+              />
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap" id="price-matching">
+        <h2>Canadian grocery price matching, without the flyer chase</h2>
+        <p class="section-intro">
+          Discount grocers in Canada often let you match a competitor flyer when the brand and size line up. The hard part is finding that ad before you check out.
+        </p>
+        <div class="prose">
+          <p>
+            Price matching is a real policy at many Canadian stores, but claiming it still means juggling print flyers, apps, and memory while you shop. Shoppers in Milton can choose a home store that price-matches, then use MooseCart to turn a messy list into a plan grounded in current flyer data.
+          </p>
+          <p>
+            MooseCart never invents a price. Offers, discounts, and eligibility come from flyer data. Models only help parse what you said or photographed, match it to those offers, and explain the result. When a deal is uncertain, the app asks you to review it instead of forcing a silent swap.
+          </p>
+          <p>
+            For the current build, coverage is fixed to Milton, Ontario. Home stores you can shop at are FreshCo Milton, No Frills Milton, and Real Canadian Superstore Milton. Each store uses its own captured price-match terms, including which competitors count and whether the store matches the flyer price or beats it by one cent.
+          </p>
+        </div>
+        <ul class="stores" aria-label="Milton home stores">
+          <li>FreshCo Milton</li>
+          <li>No Frills Milton</li>
+          <li>Real Canadian Superstore Milton</li>
+        </ul>
+      </section>
+
+      <section class="wrap" id="how-it-works">
+        <h2>Four ways to build your list</h2>
+        <p class="section-intro">
+          Use whichever input fits the moment. MooseCart turns it into items, finds flyer candidates, and labels what is price-matchable at your store.
+        </p>
+        <div class="ways">
+          <article class="way">
+            <h3>Voice search</h3>
+            <p>
+              Hold the mic and speak naturally. Say quantities out loud, like a dozen eggs and two litres of milk, and the app transcribes and parses the list in one step.
+            </p>
+          </article>
+          <article class="way">
+            <h3>Fridge photo</h3>
+            <p>
+              Photograph what is already in the kitchen, up to ten pictures at a time. MooseCart shows what it saw first, then prices only the items you confirm.
+            </p>
+          </article>
+          <article class="way">
+            <h3>Barcode scanning</h3>
+            <p>
+              In the Android and iPhone apps, scan shelf barcodes into a batch, then price them together. The web app focuses on planning and pricing your list.
+            </p>
+          </article>
+          <article class="way">
+            <h3>Typed list</h3>
+            <p>
+              Prefer typing? Paste a free-form grocery note and get the same matching flow, with quantities preserved when you include them.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="wrap" id="flyer-proof">
+        <div class="split">
+          <div>
+            <h2>Flyer proof you can show the cashier</h2>
+            <p class="section-intro">
+              A match only helps if you can prove it at the till. MooseCart keeps the evidence with every saved offer.
+            </p>
+            <div class="prose">
+              <p>
+                Each offer can include the flyer snippet image, the item page, and, when available, a link to the full weekly flyer. Save the picks you want into a dated session, then open the evidence when you reach the cashier.
+              </p>
+              <p>
+                FreshCo Milton follows a lowest-price style rule that can beat an eligible Ontario competitor by one cent. No Frills Milton and Real Canadian Superstore Milton match eligible competitor ads at the advertised price, within their own store terms. The app labels what qualifies under those captured policies and leaves final judgment to the store.
+              </p>
+            </div>
+          </div>
+          <figure class="split-visual">
+            <picture>
+              <source srcset="/hero-evidence.webp" type="image/webp" />
+              <img
+                src="/hero-evidence.jpg"
+                width="540"
+                height="1170"
+                alt="Flyer evidence screen showing a Food Basics grape ad ready to present at a FreshCo till"
+                loading="lazy"
+              />
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap final-cta" aria-label="Get started">
+        <h2>Ready to price your Milton list?</h2>
+        <p class="section-intro">
+          Open the web app, pick your store, and start with voice, a photo, or a typed list. No account setup is required for the current hackathon build.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/app/">Launch MooseCart</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>MooseCart currently covers Milton, ON.</span>
+        <span>
+          <a href="/app/">App</a>
+          ·
+          <a href="/sitemap.xml">Sitemap</a>
+          ·
+          <a href="https://github.com/janag0uda/ai-price-matcher-hackathon">Source</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
