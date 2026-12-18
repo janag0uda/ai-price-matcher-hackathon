@@ -28,7 +28,7 @@ during the event.
 
 ## Try it
 
-- **Web app (fastest): https://moosecart.app** — same codebase as the native
+- **Web app (fastest): https://moosecart.app/app/** — same codebase as the native
   apps, deployed on Cloudflare Pages against the live hosted backend: open
   the link and price a list with zero setup. Barcode scanning is native-only.
 - **iPhone** — native Release build (`com.moosecart.app`), cable-installed on
