@@ -1,0 +1,8 @@
+# Cloudflare Pages. The root 404.html turns off Pages' implicit SPA fallback
+# (which would serve the landing page for every unknown path), so the Expo
+# shell gets its own fallback here: any /app/... path boots the app.
+# `/app/* /app/index.html 200` is rejected by Pages as an infinite loop, hence
+# the placeholder rules that rewrite to the /app/ directory index.
+/app                /app/   301
+/app/:route         /app/   200
+/app/:route/*       /app/   200
