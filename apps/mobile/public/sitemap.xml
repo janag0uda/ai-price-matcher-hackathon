@@ -2,12 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://moosecart.app/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
-    <loc>https://moosecart.app/app/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://moosecart.app/price-match-policies/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
 </urlset>
