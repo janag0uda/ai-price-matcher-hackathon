@@ -1,0 +1,6 @@
+# /app/ stays crawlable so search engines can read its noindex tag;
+# the indexable pages are listed in the sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://moosecart.app/sitemap.xml

@@ -144,10 +144,21 @@ USB forwarding.
   tooling, not app code, and are intentionally not committed.
 
 - **Web**: `apps/mobile` exports to Cloudflare Pages project
-  `moosecart` (`https://moosecart.app`, zone active). Deploy: `npx expo
-  export --platform web` in `apps/mobile`, then `wrangler pages deploy
-  apps/mobile/dist --project-name moosecart`. Web hides the barcode
-  scanner (native-only detection), stores the saved plan in
+  `moosecart` (`https://moosecart.app`, zone active). Deploy: `npm run
+  export:web` in `apps/mobile` (Expo export + `scripts/prepare-web-dist.mjs`
+  so `/` is the SEO landing page and `/app/` is the Expo shell), then
+  `wrangler pages deploy apps/mobile/dist --project-name moosecart`.
+  Static SEO files live in `apps/mobile/public/` (`robots.txt`,
+  `sitemap.xml`, `_redirects`, `og.png`) and `apps/mobile/seo/` (every
+  HTML file there is copied into `dist/` at the same path; add new
+  indexable pages there and to `sitemap.xml`). Routing: root `404.html`
+  turns off Pages' SPA fallback (unknown paths 404 instead of serving the
+  landing), and `_redirects` rewrites `/app/:route` and `/app/:route/*`
+  to `/app/`. Pages rejects `/app/* /app/index.html 200` as an infinite
+  loop, so don't "simplify" to that. Verify with `npx wrangler pages dev
+  apps/mobile/dist` (it prints rule warnings), not `python http.server`,
+  which ignores `_redirects`. The `/app/` shell gets `noindex`. Web hides
+  the barcode scanner (native-only detection), stores the saved plan in
   `localStorage`, and needs Worker CORS (allowlist in
   `backend/worker.mjs`). Sandbox TLS cannot reach `*.pages.dev`, so
   verify new web deploys by opening the URL in a real browser.
